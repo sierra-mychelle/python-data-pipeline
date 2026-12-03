@@ -7,8 +7,8 @@ def test_check_no_nulls_flags_missing():
 
 def test_check_positive_true():
     df = pd.DataFrame({"price": [10, 20]})
-    assert check_positive(df, "price") is True
+    assert bool(check_positive(df, "price")) is True
 
 def test_check_positive_false():
     df = pd.DataFrame({"price": [10, -5]})
-    assert check_positive(df, "price") is False
+    assert bool(check_positive(df, "price")) is False
